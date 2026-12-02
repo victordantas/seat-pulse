@@ -8,6 +8,8 @@ using SeatPulse.Infrastructure.Hazelcast;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddInfrastructure(builder.Configuration);
+
 // Existing service registrations...
 builder.Services
     .AddHealthChecks()
@@ -16,9 +18,7 @@ builder.Services
         () => HealthCheckResult.Healthy(),
         tags: ["live"]);
 
-builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 
@@ -27,18 +27,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-
-app.MapControllers();
-
 app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("live")
 });
 
-app.MapHealthChecks("/health/live", new HealthCheckOptions
-{
-    Predicate = check => check.Tags.Contains("live")
-});
 
 app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
@@ -77,5 +70,6 @@ app.MapGet("/debug/postgresql", async (
         Status = connected ? "Connected" : "Disconnected"
     });
 });
+
 
 app.Run();
