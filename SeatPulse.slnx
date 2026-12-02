@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SeatPulse.Api/SeatPulse.Api.csproj" />
+    <Project Path="src/SeatPulse.Application/SeatPulse.Application.csproj" />
+    <Project Path="src/SeatPulse.Domain/SeatPulse.Domain.csproj" />
+    <Project Path="src/SeatPulse.Infrastructure/SeatPulse.Infrastructure.csproj" />
+    <Project Path="src/SeatPulse.Worker/SeatPulse.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SeatPulse.UnitTests/SeatPulse.UnitTests.csproj" />
+  </Folder>
+</Solution>
