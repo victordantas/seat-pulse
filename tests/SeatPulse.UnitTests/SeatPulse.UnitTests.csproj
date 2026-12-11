@@ -18,4 +18,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SeatPulse.Application\SeatPulse.Application.csproj" />
+    <ProjectReference Include="..\..\src\SeatPulse.Domain\SeatPulse.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

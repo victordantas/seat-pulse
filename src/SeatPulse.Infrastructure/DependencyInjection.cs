@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using SeatPulse.Infrastructure.Hazelcast;
 using SeatPulse.Infrastructure.Persistence;
+using SeatPulse.Application;
 
 
 namespace SeatPulse.Infrastructure;
@@ -26,6 +27,10 @@ public static class DependencyInjection
 
         services.AddDbContext<SeatPulseDbContext>(options =>
             options.UseNpgsql(connectionString));
+
+        services.AddScoped<ISeatCatalog, PostgreSqlSeatCatalog>();
+        services.AddSingleton<ISeatHoldStore, SeatPulse.Infrastructure.Hazelcast.HazelcastSeatHoldStore>();
+        services.AddScoped<SeatReservationService>();
 
         services.AddHealthChecks()
             .AddCheck<HazelcastHealthCheck>(
