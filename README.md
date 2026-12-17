@@ -8,8 +8,6 @@ The application simulates an event ticketing platform where users browse events,
 
 The primary objective is to experiment with distributed state management, concurrency control, caching, messaging patterns and system reliability.
 
-> **Project status:** Sprint 1 — Infrastructure Foundation
-
 ## Architecture
 
 SeatPulse follows Clean Architecture principles, with a modular application structure that separates business logic from infrastructure concerns.
